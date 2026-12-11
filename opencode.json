@@ -1,0 +1,44 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "llamacpp/qwen4",
+  "small_model": "llamacpp/qwen4",
+  "providers": {
+    "llamacpp": {
+      "name": "llama.cpp (local)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:8080/v1",
+        "timeout": false
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      },
+      "models": {
+        "qwen4": {
+          "modelID": "/models/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+          "name": "Qwen4-35B-A3B (local)",
+          "capabilities": {
+            "tools": true,
+            "input": ["text"],
+            "output": ["text"],
+            "temperature": false
+          },
+          "limit": {
+            "context": 237568,
+            "output": 32768
+          },
+          "variants": [
+            {
+              "id": "xhigh",
+              "body": { "chat_template_kwargs": { "reasoning_effort": "xhigh" } }
+            },
+            {
+              "id": "low",
+              "body": { "chat_template_kwargs": { "reasoning_effort": "low" } }
+            }
+          ]
+        }
+      }
+    }
+  }
+}
