@@ -44,6 +44,7 @@ ScaffoldingReadMe.txt
 ~$*
 *~
 CodeCoverage/
+opencode.json
 
 # MSBuild Binary and Structured Log
 *.binlog
