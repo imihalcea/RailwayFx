@@ -23,7 +23,7 @@ public class AsyncPipelineTests
 
         var result = Task.FromResult(Result<string>.Ok("a"));
 
-        Assert.ThrowsAsync<TaskCanceledException>(async () =>
+        await Assert.ThrowsAsync<TaskCanceledException>(async () =>
             await result.MapAsync(async s =>
             {
                 await Task.Delay(100, cts.Token);
@@ -39,7 +39,7 @@ public class AsyncPipelineTests
 
         var result = Task.FromResult(Result<string>.Ok("a"));
 
-        Assert.ThrowsAsync<TaskCanceledException>(async () =>
+        await Assert.ThrowsAsync<TaskCanceledException>(async () =>
             await result.BindAsync(async s =>
             {
                 await Task.Delay(100, cts.Token);
@@ -55,7 +55,7 @@ public class AsyncPipelineTests
 
         var result = Task.FromResult(Result<string>.Ok("a"));
 
-        Assert.ThrowsAsync<TaskCanceledException>(async () =>
+        await Assert.ThrowsAsync<TaskCanceledException>(async () =>
             await result.TapAsync(async _ =>
             {
                 await Task.Delay(100, cts.Token);
@@ -69,7 +69,7 @@ public class AsyncPipelineTests
         var step1Executed = false;
         var step2Executed = false;
 
-        Assert.ThrowsAsync<TaskCanceledException>(async () =>
+        await Assert.ThrowsAsync<TaskCanceledException>(async () =>
             await Task.FromResult(Result<string>.Ok("a"))
                 .MapAsync(async s =>
                 {
